@@ -1,0 +1,76 @@
+import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+
+const images = [
+    { id: 1, url: "/image1.jpg", title: "Lüks Konut", subtitle: "Modern Yaşam", gridClass: "md:col-span-2 md:row-span-2" },
+    { id: 2, url: "/image2.jpg", title: "Endüstriyel Yapı", subtitle: "Yüksek Dayanım", gridClass: "md:col-span-1 md:row-span-1" },
+    { id: 3, url: "/image3.jpg", title: "Mimari Tasarım", subtitle: "Estetik Vizyon", gridClass: "md:col-span-1 md:row-span-1" },
+    { id: 4, url: "/image4.jpg", title: "Kentsel Dönüşüm", subtitle: "Güvenli Gelecek", gridClass: "md:col-span-1 md:row-span-2" },
+    { id: 5, url: "/image5.jpg", title: "İş Merkezleri", subtitle: "Ticari Prestij", gridClass: "md:col-span-1 md:row-span-1" },
+    { id: 6, url: "/image6.jpg", title: "Sürdürülebilirlik", subtitle: "Doğa Dostu", gridClass: "md:col-span-1 md:row-span-1" }
+];
+
+const HeroSlideshow = () => {
+    // Bento gridde otomatik kaydırma yerine hover efektleri daha şık durur
+    // Ancak her 5 saniyede bir rastgele bir kutuyu hafifçe vurgulayabiliriz
+    const [activeIndex, setActiveIndex] = useState(0);
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setActiveIndex(prev => (prev === images.length - 1 ? 0 : prev + 1));
+        }, 5000);
+        return () => clearInterval(interval);
+    }, []);
+
+    return (
+        <div className="grid grid-cols-1 md:grid-cols-4 md:grid-rows-3 gap-4 w-full h-auto md:h-[700px]">
+            {images.map((image, index) => (
+                <motion.div
+                    key={image.id}
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.8, delay: index * 0.1 }}
+                    whileHover={{ scale: 0.98 }}
+                    className={`relative overflow-hidden rounded-3xl group cursor-pointer border border-construction-silver/30 shadow-sm ${image.gridClass}`}
+                >
+                    {/* Görsel */}
+                    <motion.img
+                        src={image.url}
+                        alt={image.title}
+                        className={`absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 ${
+                            activeIndex === index ? 'scale-105 brightness-100' : 'brightness-90'
+                        }`}
+                    />
+
+                    {/* Overlay - Yeni Temaya Uygun Donuk Mavi/Siyah Gradyan */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-construction-navy/90 via-construction-navy/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500" />
+
+                    {/* Yazı Alanı */}
+                    <div className="absolute bottom-0 left-0 w-full p-6 z-20 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+                        <span className="text-construction-accent font-bold uppercase tracking-[0.2em] text-[10px] block mb-1 drop-shadow-md">
+                            {image.subtitle}
+                        </span>
+                        <h3 className="text-white text-lg md:text-xl font-bold tracking-tight uppercase leading-tight">
+                            {image.title}
+                        </h3>
+                    </div>
+
+                    {/* Aktiflik Belirteci (Otomatik döngüdeki kutu için ince bir ışık) */}
+                    {activeIndex === index && (
+                        <motion.div
+                            layoutId="bento-border"
+                            className="absolute inset-0 border-2 border-construction-DEFAULT rounded-3xl z-30 pointer-events-none"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 0.5 }}
+                        />
+                    )}
+                </motion.div>
+            ))}
+        </div>
+    );
+};
+
+export default HeroSlideshow;
+
+
+

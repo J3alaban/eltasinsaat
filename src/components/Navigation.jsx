@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Construction, Phone } from 'lucide-react';
+import { Menu, X, Building2, Smartphone } from 'lucide-react';
 
 const Navigation = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -9,73 +9,69 @@ const Navigation = () => {
 
     const navLinks = [
         { path: '/', label: 'Anasayfa' },
-        { path: '/about-contact', label: 'Hakkımızda & İletişim' },
+        { path: '/about-contact', label: 'Kurumsal & İletişim' },
     ];
 
     const isActivePath = (path) => location.pathname === path;
 
     return (
-        <nav className="bg-black/95 border-b border-gray-800 sticky top-0 z-50 backdrop-blur-sm">
+        /* Arka Plan: Donuk Buz Mavisi Cam Efekti (Backdrop Blur) */
+        <nav className="bg-[#E9EFF5]/80 border-b border-construction-silver/50 sticky top-0 z-[100] backdrop-blur-xl shadow-sm">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex justify-between items-center h-20">
-                    {/* Logo */}
-                    <Link to="/" className="flex items-center space-x-3 group">
-                        <div className="bg-crane-orange p-2 rounded-lg">
-                            <Construction className="h-6 w-6 text-white" />
+                <div className="flex justify-between items-center h-24">
+                    {/* Logo - Modern Mimari Görünüm */}
+                    <Link to="/" className="flex items-center space-x-4 group">
+                        <div className="bg-construction-DEFAULT/10 p-2.5 rounded-xl border border-construction-DEFAULT/20 group-hover:bg-construction-DEFAULT transition-all duration-500 shadow-inner">
+                            <Building2 className="h-7 w-7 text-construction-DEFAULT group-hover:text-white transition-colors" />
                         </div>
                         <div className="flex flex-col">
-              <span className="text-xl font-bold text-white tracking-wide uppercase">
-                Abdullah Özmen <span className="text-crane-orange">Vinç</span>
-              </span>
-                            <span className="text-[10px] text-gray-400 tracking-widest uppercase">
-                Ağır Yük Çözümleri
-              </span>
+                            <span className="text-xl md:text-2xl font-light text-construction-navy tracking-tighter uppercase leading-none">
+                                Eltaş <span className="font-bold text-construction-DEFAULT">YAPI</span>
+                            </span>
+                            <span className="text-[9px] text-construction-steel tracking-[0.3em] uppercase mt-1 font-bold">
+                                Mühendislik & Mimarlık
+                            </span>
                         </div>
                     </Link>
 
-
-
                     {/* Desktop Navigation */}
-                    <div className="hidden md:flex items-center space-x-8">
+                    <div className="hidden md:flex items-center space-x-10">
                         {navLinks.map((link) => (
                             <Link
                                 key={link.path}
                                 to={link.path}
-                                className="relative group py-2"
+                                className="relative py-2 overflow-hidden group"
                             >
-                <span className={`text-sm font-bold tracking-wide uppercase transition-colors duration-300 ${
-                    isActivePath(link.path) ? 'text-crane-orange' : 'text-gray-300 group-hover:text-white'
-                }`}>
-                  {link.label}
-                </span>
-                                <span className={`absolute bottom-0 left-0 w-full h-0.5 bg-crane-orange transform origin-left transition-transform duration-300 ${
-                                    isActivePath(link.path) ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                                <span className={`text-[13px] font-bold tracking-widest uppercase transition-all duration-300 ${
+                                    isActivePath(link.path) ? 'text-construction-DEFAULT' : 'text-construction-steel group-hover:text-construction-navy'
+                                }`}>
+                                    {link.label}
+                                </span>
+                                {/* Modern Mavi Alt Çizgi Animasyonu */}
+                                <span className={`absolute bottom-0 left-0 w-full h-[2px] bg-construction-DEFAULT transform origin-right transition-transform duration-500 ease-out ${
+                                    isActivePath(link.path) ? 'scale-x-100 origin-left' : 'scale-x-0 group-hover:scale-x-100 group-hover:origin-left'
                                 }`} />
                             </Link>
                         ))}
 
                         <Link to="/about-contact">
                             <motion.button
-                                whileHover={{ scale: 1.05 }}
+                                whileHover={{ scale: 1.05, backgroundColor: '#0f4c81', color: '#ffffff' }}
                                 whileTap={{ scale: 0.95 }}
-                                className="bg-crane-orange text-white px-6 py-2.5 rounded-lg font-bold text-sm uppercase tracking-wide hover:bg-[#b35900] transition-colors flex items-center"
+                                className="bg-white border-2 border-construction-DEFAULT text-construction-DEFAULT px-8 py-3 rounded-full font-bold text-xs uppercase tracking-widest transition-all duration-300 flex items-center shadow-md shadow-construction-navy/5"
                             >
-                                <Phone className="w-4 h-4 mr-2" />
-                                Teklif Al
+                                <Smartphone className="w-4 h-4 mr-2" />
+                                Teklif Alın
                             </motion.button>
                         </Link>
                     </div>
 
                     {/* Mobile Menu Button */}
                     <button
-                        className="md:hidden p-2 text-gray-400 hover:text-white"
+                        className="md:hidden p-2 text-construction-navy hover:text-construction-DEFAULT transition-colors"
                         onClick={() => setIsMenuOpen(!isMenuOpen)}
                     >
-                        {isMenuOpen ? (
-                            <X className="h-8 w-8" />
-                        ) : (
-                            <Menu className="h-8 w-8" />
-                        )}
+                        {isMenuOpen ? <X className="h-8 w-8" /> : <Menu className="h-8 w-8" />}
                     </button>
                 </div>
             </div>
@@ -87,24 +83,24 @@ const Navigation = () => {
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="md:hidden bg-crane-darkGray border-t border-gray-800 overflow-hidden"
+                        className="md:hidden bg-[#F1F5F9] border-t border-construction-silver/50 absolute w-full overflow-hidden shadow-2xl"
                     >
-                        <div className="px-4 py-6 space-y-4">
+                        <div className="px-6 py-10 space-y-6">
                             {navLinks.map((link) => (
                                 <Link
                                     key={link.path}
                                     to={link.path}
                                     onClick={() => setIsMenuOpen(false)}
-                                    className={`block text-lg font-bold ${
-                                        isActivePath(link.path) ? 'text-crane-orange' : 'text-gray-300'
+                                    className={`block text-2xl font-black uppercase tracking-tighter ${
+                                        isActivePath(link.path) ? 'text-construction-DEFAULT' : 'text-construction-navy'
                                     }`}
                                 >
                                     {link.label}
                                 </Link>
                             ))}
-                            <div className="pt-4 border-t border-gray-800">
+                            <div className="pt-8 border-t border-construction-silver/50">
                                 <Link to="/about-contact" onClick={() => setIsMenuOpen(false)}>
-                                    <button className="w-full bg-crane-orange text-white py-3 rounded-lg font-bold uppercase tracking-wide">
+                                    <button className="w-full bg-construction-DEFAULT text-white py-4 rounded-xl font-black uppercase tracking-widest shadow-lg shadow-construction-navy/20">
                                         İletişime Geç
                                     </button>
                                 </Link>

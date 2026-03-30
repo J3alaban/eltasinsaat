@@ -1,90 +1,146 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const images = [
-    { id: 1, url: "/image1.jpg", title: "Endüstriyel Çözümler" },
-    { id: 2, url: "/image2.jpg", title: "Lojistik Ağımız" },
-    { id: 3, url: "/image3.jpg", title: "Teknoloji ve Ar-Ge" },
-    { id: 4, url: "/image4.jpg", title: "Sürdürülebilirlik" },
-    { id: 5, url: "/image5.jpg", title: "Global Erişim" },
-    { id: 6, url: "/image6.jpg", title: "Kalite Standartları" }
+    { id: 1, url: "https://images.pexels.com/photos/323705/pexels-photo-323705.jpeg", title: "Lüks Konut Projeleri", subtitle: "Modern Yaşam" },
+    { id: 3, url: "https://images.pexels.com/photos/209224/pexels-photo-209224.jpeg", title: "Mimari Tasarım", subtitle: "Estetik Vizyon" },
+    { id: 4, url: "https://images.pexels.com/photos/2219024/pexels-photo-2219024.jpeg", title: "Kentsel Dönüşüm", subtitle: "Güvenli Gelecek" },
+    { id: 5, url: "https://images.pexels.com/photos/1106476/pexels-photo-1106476.jpeg", title: "İş Merkezleri", subtitle: "Ticari Prestij" },
+    { id: 6, url: "https://images.pexels.com/photos/3183188/pexels-photo-3183188.jpeg", title: "Sürdürülebilir Mimari", subtitle: "Doğa Dostu" }
 ];
 
 const HeroSlideshow = () => {
-    const [expandedIndex, setExpandedIndex] = useState(0);
+    const [currentIndex, setCurrentIndex] = useState(0);
+    const [direction, setDirection] = useState(0);
+
+    const nextSlide = () => {
+        setDirection(1);
+        setCurrentIndex((prev) => (prev + 1) % images.length);
+    };
+
+    const prevSlide = () => {
+        setDirection(-1);
+        setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
+    };
 
     useEffect(() => {
-        const interval = setInterval(() => {
-            setExpandedIndex(prev => (prev === images.length - 1 ? 0 : prev + 1));
-        }, 4000); // 4 saniye daha akıcı bir geçiş sağlar
-        return () => clearInterval(interval);
+        const timer = setInterval(nextSlide, 4500);
+        return () => clearInterval(timer);
     }, []);
 
+    // Reveal (Açığa Çıkarma) Animasyon Varyantları - Mavi panel yarı saydam yapıldı
+    const revealVariants = {
+        hidden: {
+            clipPath: 'inset(0 100% 0 0)',
+            opacity: 1,
+            backgroundColor: 'rgba(15, 23, 42, 0.6)' // Geçiş anındaki mavi panel (yarı saydam)
+        },
+        visible: {
+            clipPath: 'inset(0 0% 0 0)',
+            opacity: 1,
+            backgroundColor: 'rgba(15, 23, 42, 0)', // Tam açıldığında şeffaflaşır
+            transition: { duration: 1.2, ease: [0.77, 0, 0.175, 1] }
+        },
+        exit: {
+            clipPath: 'inset(0 0 0 100%)',
+            opacity: 1,
+            backgroundColor: 'rgba(15, 23, 42, 0.6)', // Kapanırken mavi panel (yarı saydam)
+            transition: { duration: 1, ease: [0.77, 0, 0.175, 1] }
+        }
+    };
+
     return (
-        <div className="flex flex-col md:flex-row w-full h-[600px] md:h-[550px] gap-3">
-            {images.map((image, index) => (
+        <div className="relative w-full h-[500px] md:h-[650px] overflow-hidden rounded-[2.5rem] bg-construction-navy group border border-construction-silver/20 shadow-2xl">
+
+            <AnimatePresence initial={false} mode="wait">
                 <motion.div
-                    key={image.id}
-                    layout
-                    onClick={() => setExpandedIndex(index)}
-                    className={`relative cursor-pointer overflow-hidden rounded-xl transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                        expandedIndex === index
-                        ? 'flex-[6] md:flex-[10]' // Mobilde ve masaüstünde aktif olanın büyüklüğü
-                        : 'flex-[1] md:flex-[1]'  // Pasif olanlar
-                    }`}
+                    key={currentIndex}
+                    variants={revealVariants}
+                    initial="hidden"
+                    animate="visible"
+                    exit="exit"
+                    className="absolute inset-0 w-full h-full z-20"
                 >
+                    {/* ANA GÖRSEL - Reveal Maskesi ile Açılır */}
                     <motion.img
-                        layout
-                        src={image.url}
-                        alt={image.title}
-                        className="absolute inset-0 w-full h-full object-cover select-none"
+                        initial={{ scale: 1.3 }}
+                        animate={{ scale: 1 }}
+                        transition={{ duration: 1.5 }}
+                        src={images[currentIndex].url}
+                        alt={images[currentIndex].title}
+                        className="absolute inset-0 w-full h-full object-cover -z-10"
                     />
 
-                    {/* Overlay: Aktif olmayanda daha koyu, aktifte daha şeffaf */}
-                    <div className={`absolute inset-0 transition-colors duration-700 ${
-                        expandedIndex === index ? 'bg-black/10' : 'bg-black/60 hover:bg-black/40'
-                    }`} />
+                    {/* Overlay - Gradyan Maskeyi Destekler */}
+                    <div className="absolute inset-0 bg-gradient-to-r from-construction-navy/80 via-transparent to-transparent z-10" />
 
-                    {/* Yazı Alanı */}
-                    <div className="absolute bottom-0 left-0 w-full p-6 z-20">
-                        <AnimatePresence mode="wait">
-                            {expandedIndex === index ? (
-                                <motion.div
-                                    initial={{ opacity: 0, x: -20 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    exit={{ opacity: 0 }}
-                                    className="flex items-center gap-4"
-                                >
-                                    <div className="w-10 h-1 bg-yellow-500" />
-                                    <h3 className="text-white text-xl md:text-3xl font-black uppercase italic tracking-tighter">
-                                        {image.title}
-                                    </h3>
-                                </motion.div>
-                            ) : (
-                                // Dikey yazı - Sadece Masaüstünde
-                                <motion.p
-                                    initial={{ opacity: 0 }}
-                                    animate={{ opacity: 0.5 }}
-                                    className="hidden md:block absolute bottom-24 left-1/2 -translate-x-1/2 [writing-mode:vertical-lr] rotate-180 text-white font-bold uppercase tracking-widest text-[10px] whitespace-nowrap"
-                                >
-                                    {image.title}
-                                </motion.p>
-                            )}
-                        </AnimatePresence>
-                    </div>
+                    {/* MASKED TEXT AREA - Metinler de Maske ile Reveal Edilir */}
+                    <div className="absolute inset-0 flex flex-col justify-center px-12 md:px-24 z-20">
+                        <div className="overflow-hidden">
+                            <motion.span
+                                initial={{ y: "100%" }}
+                                animate={{ y: 0 }}
+                                transition={{ delay: 0.5, duration: 0.8, ease: "circOut" }}
+                                className="text-construction-accent font-bold uppercase tracking-[0.4em] text-xs md:text-sm mb-4 block"
+                            >
+                                {images[currentIndex].subtitle}
+                            </motion.span>
+                        </div>
 
-                    {/* Alt Çizgi Progress Bar (Sadece Aktif Olanda) */}
-                    {expandedIndex === index && (
+                        <div className="overflow-hidden py-2">
+                            <motion.h3
+                                initial={{ y: "110%" }}
+                                animate={{ y: 0 }}
+                                transition={{ delay: 0.7, duration: 0.8, ease: "circOut" }}
+                                className="text-white text-4xl md:text-7xl font-extrabold tracking-tighter uppercase leading-[0.9] max-w-2xl"
+                            >
+                                {images[currentIndex].title}
+                            </motion.h3>
+                        </div>
+
                         <motion.div
-                            layoutId="progress-bar"
-                            className="absolute bottom-0 left-0 h-1.5 bg-yellow-500 z-30"
-                            initial={{ width: 0 }}
-                            animate={{ width: '100%' }}
-                            transition={{ duration: 4, ease: "linear" }}
+                            initial={{ scaleX: 0 }}
+                            animate={{ scaleX: 1 }}
+                            transition={{ delay: 1, duration: 1 }}
+                            className="h-1.5 bg-construction-DEFAULT mt-8 rounded-full origin-left w-[120px]"
                         />
-                    )}
+                    </div>
                 </motion.div>
-            ))}
+            </AnimatePresence>
+
+            {/* Navigasyon Okları */}
+            <div className="absolute bottom-10 right-10 flex gap-4 z-30">
+                <button
+                    onClick={prevSlide}
+                    className="p-4 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white hover:bg-construction-DEFAULT hover:scale-110 transition-all"
+                >
+                    <ChevronLeft className="w-6 h-6" />
+                </button>
+                <button
+                    onClick={nextSlide}
+                    className="p-4 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white hover:bg-construction-DEFAULT hover:scale-110 transition-all"
+                >
+                    <ChevronRight className="w-6 h-6" />
+                </button>
+            </div>
+
+            {/* Progress / Indicator Area */}
+            <div className="absolute bottom-10 left-12 flex items-center gap-6 z-30">
+                <span className="text-white font-mono text-sm tracking-widest">
+                    0{currentIndex + 1} / 0{images.length}
+                </span>
+                <div className="flex gap-2">
+                    {images.map((_, idx) => (
+                        <div
+                            key={idx}
+                            className={`h-1 transition-all duration-700 rounded-full ${
+                                currentIndex === idx ? 'w-10 bg-construction-DEFAULT' : 'w-2 bg-white/20'
+                            }`}
+                        />
+                    ))}
+                </div>
+            </div>
         </div>
     );
 };

@@ -1,187 +1,197 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
-import { Truck, Shield, Clock, Anchor, Settings, Building2 } from 'lucide-react';
+import { HardHat, ShieldCheck, Ruler, Building, Construction, MapPin, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ServiceCard from '@/components/ServiceCard';
 import HeroSlideshow from '@/components/HeroSlideshow';
 
 const HomePage = () => {
+    // İnşaat şirketine özel hizmet tanımlamaları
     const services = [
         {
-            icon: Truck,
-            title: "Vinç Kiralama",
-            description: "Farklı tonajlarda mobil ve kule vinç kiralama hizmetleri. Projenize uygun esnek çözümler."
+            icon: Building,
+            title: "Konut Projeleri",
+            description: "Modern mimari ve konforun buluştuğu, deprem yönetmeliğine uygun güvenli yaşam alanları inşa ediyoruz."
         },
         {
-            icon: Anchor,
-            title: "Ağır Yük Taşıma",
-            description: "Özel ekipmanlarla ağır ve geniş yüklerin güvenli bir şekilde taşınması ve yerleştirilmesi."
+            icon: Construction,
+            title: "Endüstriyel Yapılar",
+            description: "Fabrika, depo ve lojistik merkezleri gibi yüksek dayanıklılık gerektiren endüstriyel tesis çözümleri."
         },
         {
-            icon: Building2,
-            title: "İnşaat Desteği",
-            description: "Yüksek katlı binalar ve şantiyeler için profesyonel kaldırma ve montaj desteği."
+            icon: Ruler,
+            title: "Mimari Tasarım",
+            description: "Fonksiyonel ve estetik açıdan kusursuz, gelecek vizyonu taşıyan özgün mimari projeler geliştiriyoruz."
         },
         {
-            icon: Settings,
-            title: "Endüstriyel Çözümler",
-            description: "Fabrika kurulumu, makine taşıma ve endüstriyel tesis montaj hizmetleri."
+            icon: HardHat,
+            title: "Proje Yönetimi",
+            description: "Planlamadan anahtar teslime kadar tüm süreçlerde bütçe ve zaman yönetimi disiplini sağlıyoruz."
         }
     ];
 
     const features = [
         {
-            icon: Shield,
-            title: "Güvenlik Önceliği",
-            desc: "Tüm operasyonlarımızda uluslararası iş güvenliği standartlarına %100 uyum sağlıyoruz."
+            icon: ShieldCheck,
+            title: "Kalite Güvencesi",
+            desc: "Kullandığımız her malzeme ve uyguladığımız her teknik uluslararası kalite standartlarındadır."
         },
         {
-            icon: Clock,
-            title: "7/24 Hizmet",
-            desc: "Acil durumlar ve planlı projeleriniz için günün her saati kesintisiz hizmet veriyoruz."
+            icon: MapPin,
+            title: "Zamanında Teslim",
+            desc: "Projelerimizi taahhüt ettiğimiz tarihlerde, eksiksiz ve oturuma hazır şekilde teslim ediyoruz."
         },
         {
-            icon: Truck,
-            title: "Modern Filo",
-            desc: "Bakımları düzenli yapılan, son teknoloji vinç ve taşıma ekipmanları filosu."
+            icon: Building,
+            title: "Sürdürülebilirlik",
+            desc: "Doğaya saygılı, enerji verimliliği yüksek ve çevre dostu yapı teknolojileri kullanıyoruz."
         }
     ];
 
     return (
-            <div className="bg-black min-h-screen">
-                <Helmet>
-                    <title>ÖzmenVinç - Profesyonel Vinç Kiralama ve Ağır Yük Taşıma</title>
-                    <meta name="description" content="Profesyonel vinç kiralama, ağır yük taşıma ve inşaat destek hizmetleri." />
-                </Helmet>
+        /* Arka Plan: Donuk Buz Mavisi-Gri Tonu (#E9EFF5) */
+        <div className="bg-[#E9EFF5] min-h-screen text-construction-navy selection:bg-construction/20 selection:text-construction-DEFAULT antialiased">
+            <Helmet>
+                <title>Eltaş Yapı & Mühendislik - Geleceği İnşa Ediyoruz</title>
+                <meta name="description" content="Lüks konut projeleri, endüstriyel yapılar ve mühendislik çözümleri." />
+            </Helmet>
 
-                {/* HERO SECTION */}
-                <section className="relative overflow-hidden pt-20 md:pt-28">
-                    <div className="container mx-auto px-4 relative z-10 pointer-events-none">
-                        <motion.div
-                            initial={{ opacity: 0, y: 30 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8 }}
-                            className="text-center max-w-4xl mx-auto mb-12"
-                        >
-                            <div className="inline-block bg-yellow-500 text-black px-4 py-1 rounded-sm text-xs font-bold uppercase tracking-[0.2em] mb-6">
-                                Özmen Vinç Çözümleri
-                            </div>
+            {/* --- HERO SECTION --- */}
+            <section className="relative overflow-hidden pt-24 md:pt-36 bg-gradient-to-b from-[#DDE5ED] to-[#E9EFF5]">
+                <div className="container mx-auto px-4 relative z-10">
+                    <motion.div
+                        initial={{ opacity: 0, y: 30 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8 }}
+                        className="text-center max-w-5xl mx-auto mb-20"
+                    >
+                        <div className="inline-block border border-construction-steel/30 text-construction-navy px-6 py-2 rounded-full text-xs font-bold uppercase tracking-[0.4em] mb-8 bg-[#F1F5F9]/80 backdrop-blur-sm shadow-inner">
+                            Eltaş Yapı & Mühendislik
+                        </div>
 
-                            <h1 className="text-5xl md:text-8xl font-black text-white mb-6 leading-none italic uppercase tracking-tighter">
-                                Profesyonel <br />
-                                <span className="text-yellow-500">Kaldırma Sistemleri</span>
-                            </h1>
+                        <h1 className="text-5xl md:text-8xl font-light text-construction-navy mb-8 leading-[1.1] tracking-tighter">
+                            Geleceği <span className="font-bold text-construction-DEFAULT italic text-shadow-sm">Tasarlıyor</span> <br />
+                            Güvenle <span className="font-extrabold text-[#1E3A5F]">İnşa Ediyoruz</span>
+                        </h1>
 
-                            <p className="text-gray-400 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed pointer-events-auto">
-                                En zorlu kaldırma ve taşıma projelerinizde, deneyimli ekibimiz ve modern filomuzla Türkiye'nin her yerindeyiz.
-                            </p>
-                        </motion.div>
-                    </div>
+                        <p className="text-construction-steel text-base md:text-xl max-w-3xl mx-auto leading-relaxed font-medium opacity-90 mb-10">
+                            Çeyrek asırlık tecrübemizle, şehrin dokusuna değer katan prestijli yapılar ve modern yaşam alanları oluşturuyoruz.
+                        </p>
+                    </motion.div>
+                </div>
 
-                    {/* SLIDESHOW - Daha geniş ve etkileyici bir alan */}
-                    <div className="w-full max-w-[1600px] mx-auto px-4 pb-12">
+                {/* SLIDESHOW AREA */}
+                <div className="w-full max-w-[1700px] mx-auto px-4 pb-20">
+                    <div className="rounded-[2.5rem] overflow-hidden shadow-2xl shadow-construction-navy/10 border-4 border-white/50 bg-[#F1F5F9] p-1">
                         <HeroSlideshow />
                     </div>
-                </section>
+                </div>
+            </section>
 
-                {/* SERVICES SECTION */}
-                <section id="services" className="py-24 bg-zinc-950 border-t border-zinc-900">
-                    <div className="container mx-auto px-4">
-                        <div className="text-center mb-16">
-                            <h2 className="text-3xl md:text-5xl font-black text-white mb-4 italic uppercase">
-                                Hizmet<span className="text-yellow-500">lerimiz</span>
-                            </h2>
-                            <div className="h-1.5 w-24 bg-yellow-500 mx-auto" />
-                        </div>
-
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                            {services.map((service, index) => (
-                                <ServiceCard key={index} {...service} index={index} />
-                            ))}
-                        </div>
-                    </div>
-                </section>
-
-                {/* WHY US & CTA (Kodun geri kalanı aynı şekilde devam eder) */}
-  <section className="py-24 bg-black border-y border-zinc-900">
+            {/* --- SERVICES SECTION --- */}
+            <section id="services" className="py-32 bg-[#F1F5F9] border-y border-construction-silver/30">
                 <div className="container mx-auto px-4">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                        <div>
-                            <h2 className="text-3xl md:text-5xl font-black text-white mb-6 uppercase italic leading-none">
+                    <div className="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
+                        <div className="max-w-2xl text-left">
+                            <h2 className="text-4xl md:text-6xl font-extrabold text-construction-navy mb-6 tracking-tighter uppercase">
+                                Uzmanlık <span className="text-construction-DEFAULT">Alanlarımız</span>
+                            </h2>
+                            <p className="text-construction-steel text-lg font-medium italic opacity-80">
+                                Konsept tasarımdan anahtar teslime kadar profesyonel mühendislik çözümleri.
+                            </p>
+                        </div>
+                        <div className="hidden md:block h-[2px] flex-1 bg-gradient-to-r from-construction-silver to-transparent mx-10 mb-6"></div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                        {services.map((service, index) => (
+                            <ServiceCard key={index} {...service} index={index} />
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* --- WHY US SECTION --- */}
+            <section className="py-32 bg-[#E9EFF5] relative overflow-hidden">
+                <div className="container mx-auto px-4">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+                        <div className="order-2 lg:order-1">
+                            <h2 className="text-4xl md:text-6xl font-extrabold text-construction-navy mb-12 leading-none tracking-tighter uppercase">
                                 Neden <br />
-                                <span className="text-yellow-500">Bizi Seçmelisiniz?</span>
+                                <span className="text-construction-DEFAULT text-3xl md:text-5xl">Eltaş Yapı?</span>
                             </h2>
 
-                            <div className="space-y-6">
+                            <div className="grid gap-6">
                                 {features.map((feature, index) => (
                                     <motion.div
                                         key={index}
-                                        initial={{ opacity: 0, x: -20 }}
+                                        initial={{ opacity: 0, x: -30 }}
                                         whileInView={{ opacity: 1, x: 0 }}
                                         transition={{ delay: index * 0.1 }}
                                         viewport={{ once: true }}
-                                        className="flex items-center p-4 rounded-xl bg-zinc-900/50 border border-zinc-800"
+                                        className="group flex items-start gap-6 p-8 rounded-3xl bg-[#F8FAFC]/60 border border-white/40 hover:bg-white hover:shadow-xl hover:shadow-construction-navy/5 transition-all duration-500"
                                     >
-                                        <div className="bg-yellow-500 p-3 rounded-lg mr-5">
-                                            <feature.icon className="w-6 h-6 text-black" />
+                                        <div className="bg-[#DDE5ED] p-4 rounded-2xl group-hover:bg-construction-DEFAULT transition-colors duration-500 shadow-sm">
+                                            <feature.icon className="w-7 h-7 text-construction-DEFAULT group-hover:text-white" />
                                         </div>
                                         <div>
-                                            <h3 className="text-lg font-bold text-white uppercase italic">
+                                            <h3 className="text-xl font-bold text-construction-navy mb-2 tracking-wide">
                                                 {feature.title}
                                             </h3>
-                                            <p className="text-sm text-gray-500">{feature.desc}</p>
+                                            <p className="text-construction-steel leading-relaxed font-medium text-sm">{feature.desc}</p>
                                         </div>
                                     </motion.div>
                                 ))}
                             </div>
                         </div>
 
-                        <div className="relative group">
-                            <div className="absolute -inset-2 bg-yellow-500/20 rounded-3xl blur-2xl opacity-50" />
-                            <img
-                                src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070&auto=format&fit=crop"
-                                alt="Özmen Vinç"
-                                className="relative rounded-2xl shadow-2xl border border-zinc-800 w-full object-cover h-[500px]"
-                            />
+                        {/* Image Side */}
+                        <div className="relative order-1 lg:order-2">
+                            <div className="absolute -inset-10 bg-construction-DEFAULT/10 rounded-[3rem] blur-3xl opacity-40" />
+                            <div className="relative rounded-[3rem] overflow-hidden border-8 border-white/30 shadow-2xl aspect-[4/5] bg-[#DDE5ED]">
+                                <img
+                                    src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop"
+                                    alt="Modern Mimari"
+                                    className="w-full h-full object-cover"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-construction-navy/70 via-transparent to-transparent" />
+                                <div className="absolute bottom-12 left-12">
+                                    <p className="text-white font-black text-6xl tracking-tighter">25+</p>
+                                    <p className="text-construction-accent uppercase tracking-[0.3em] text-xs font-bold mt-2">Yıllık Mühendislik Güveni</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            {/* CTA */}
-            <section className="py-24 bg-yellow-500 text-center">
-                <div className="container mx-auto px-4">
-                    <h2 className="text-4xl md:text-6xl font-black text-black mb-6 uppercase italic">
-                        Yükünüzü Biz Kaldıralım
+            {/* --- CALL TO ACTION --- */}
+            <section className="py-24 bg-[#0F3A5F] relative overflow-hidden">
+                <div className="container mx-auto px-4 flex flex-col items-center relative z-10 text-center">
+                    <h2 className="text-4xl md:text-7xl font-black text-white mb-12 uppercase tracking-tighter leading-tight">
+                        Projenizi Birlikte <br className="hidden md:block"/> Hayata Geçirelim
                     </h2>
 
                     <Link to="/about-contact">
                         <motion.button
-                            whileHover={{ scale: 1.05 }}
+                            whileHover={{ scale: 1.05, y: -5 }}
                             whileTap={{ scale: 0.95 }}
-                            className="bg-black text-yellow-500 px-12 py-5 rounded-full font-black text-lg uppercase tracking-widest shadow-2xl"
+                            className="bg-white text-[#0F3A5F] px-16 py-6 rounded-2xl font-black text-xl uppercase tracking-widest shadow-xl hover:bg-[#F1F5F9] transition-all flex items-center gap-4 group"
                         >
                             İletişime Geçin
+                            <ArrowRight className="w-6 h-6 group-hover:translate-x-2 transition-transform" />
                         </motion.button>
                     </Link>
                 </div>
+
+                {/* Arka plan dekoratif doku */}
+                <div className="absolute inset-0 opacity-5 pointer-events-none">
+                    <div className="h-full w-full" style={{ backgroundImage: 'linear-gradient(45deg, #white 1px, transparent 1px)', backgroundSize: '30px 30px' }} />
+                </div>
             </section>
+        </div>
+    );
+};
 
-
-
-
-
-
-
-            </div>
-
-
-
-
-
-
-        );
-    };
-
-    export default HomePage;
+export default HomePage;

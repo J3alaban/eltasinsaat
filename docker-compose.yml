@@ -1,9 +1,9 @@
 version: "3.8"
 
 services:
-  abdullahozmenvinc-frontend:
+  eltasinsaat:
     build: .
-    container_name: abdullahozmenvinc-frontend
+    container_name: eltasinsaat
     ports:
-      - "3004:80"
+      - "3008:80"
     restart: unless-stopped

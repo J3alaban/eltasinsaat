@@ -5,25 +5,44 @@
 @tailwind utilities;
 
 :root {
-    --background: 0 0% 0%; /* Black */
-    --foreground: 0 0% 100%; /* White */
-    --card: 0 0% 3%;
-    --card-foreground: 0 0% 100%;
-    --popover: 0 0% 3%;
-    --popover-foreground: 0 0% 100%;
-    --primary: 30 100% 40%; /* #CC6600 Dark Orange */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 10%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 65%;
-    --accent: 30 100% 40%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
-    --ring: 30 100% 40%;
+    /* Arka Plan: Çok hafif buz mavisi/beyaz karışımı (Ferahlık verir) */
+    --background: 210 40% 98%;
+    /* Metin Rengi: Derin Lacivert (Siyah yerine daha prestijlidir) */
+    --foreground: 222 47% 11%;
+
+    /* Kartlar: Tam beyaz, hafif mavi yansımalı gölge için ideal */
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    /* Popover/Menüler */
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Birincil Renk: Imperial Blue (#0f4c81) */
+    --primary: 210 79% 28%;
+    --primary-foreground: 210 40% 98%;
+
+    /* İkincil Renk: Gümüş / Çelik Grisi (#e2e8f0) */
+    --secondary: 214 32% 91%;
+    --secondary-foreground: 222 47% 11%;
+
+    /* Yardımcı Tonlar */
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    /* Vurgu Rengi: Sky Blue (Cam Giydirme Rengi) */
+    --accent: 199 89% 48%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Border ve Input: Metalik temiz çizgiler */
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 210 79% 28%;
+
+    /* Köşeler: Daha kurumsal ve keskin (0.5rem = 8px) */
     --radius: 0.5rem;
 }
 
@@ -36,30 +55,45 @@
 
 body {
     font-family: 'Inter', sans-serif;
-    background-color: theme('colors.crane.black');
-    color: theme('colors.crane.lightGray');
+    /* Slate-50 tonlarında ultra temiz zemin */
+    background-color: #F8FAFC;
+    color: #1E293B; /* Slate-800 */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
+/* Başlıklar: Kurumsal Lacivert */
 h1, h2, h3, h4, h5, h6 {
-    color: #FFFFFF;
+    color: #0F172A; /* Slate-900 / Navy */
+    font-weight: 800;
+    letter-spacing: -0.025em;
 }
 
-/* Custom scrollbar for dark theme */
+/* Scrollbar: Modern Gümüş Tasarımı */
 ::-webkit-scrollbar {
-    width: 10px;
+    width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-    background: #1a1a1a;
+    background: #F1F5F9;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #333;
-    border-radius: 5px;
+    background: #CBD5E1; /* Gümüş/Slate-300 */
+    border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #CC6600;
+    background: #0f4c81; /* Primary Blue on hover */
+}
+
+/* Metin Seçimi: Mavi temalı vurgu */
+::selection {
+    background-color: rgba(15, 76, 129, 0.15);
+    color: #0f4c81;
+}
+
+/* Linkler ve Etkileşimler İçin Temel Geçişler */
+a {
+    transition: color 0.3s ease;
 }
