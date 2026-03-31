@@ -112,13 +112,13 @@ const AboutContact = () => {
                                 </a>
 
                                 {/* Konum Tıklanabilir Alan */}
-                                <a href=" " target="_blank" rel="noopener noreferrer" className="block transition-transform hover:scale-[1.01] active:scale-[0.99]">
-                                    <ContactInfoCard
-                                        icon={MapPin}
-                                        title="Genel Merkez"
-                                        value=" ... "
-                                    />
-                                </a>
+                          <a href="https://www.google.com/maps/place//@39.9842649,32.9260004,14.25z/data=!4m6!1m5!3m4!2zMznCsDU4JzUzLjgiTiAzMsKwNTYnMDkuMyJF!8m2!3d39.981617!4d32.9359131?hl=tr&entry=ttu&g_ep=EgoyMDI2MDMyNC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" className="block transition-transform hover:scale-[1.01] active:scale-[0.99]">
+                              <ContactInfoCard
+                                  icon={MapPin}
+                                  title="Genel Merkez"
+                                  value="Altındağ, Ankara"
+                              />
+                          </a>
                             </div>
 
                             {/* Harita */}
