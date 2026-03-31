@@ -24,14 +24,18 @@ const Navigation = () => {
                         <div className="bg-construction-DEFAULT/10 p-2.5 rounded-xl border border-construction-DEFAULT/20 group-hover:bg-construction-DEFAULT transition-all duration-500 shadow-inner">
                             <Building2 className="h-7 w-7 text-construction-DEFAULT group-hover:text-white transition-colors" />
                         </div>
-                        <div className="flex flex-col">
-                            <span className="text-xl md:text-2xl font-light text-construction-navy tracking-tighter uppercase leading-none">
-                                Eltaş <span className="font-bold text-construction-DEFAULT">YAPI</span>
-                            </span>
-                            <span className="text-[9px] text-construction-steel tracking-[0.3em] uppercase mt-1 font-bold">
-                                Mühendislik & Mimarlık
-                            </span>
-                        </div>
+             <div className="flex flex-col">
+                 {/* Ana Başlık: Eltaş Bölümü */}
+                 <span className="text-xl md:text-2xl font-light text-construction-navy tracking-tight uppercase leading-none">
+                     Eltaş <span className="font-bold text-construction-DEFAULT">Turizm İnşaat</span>
+                 </span>
+
+                 {/* Alt Başlık: Şirket Unvanı - Daha küçük ve geniş yayılımlı */}
+                 <span className="text-[8px] md:text-[9px] text-construction-steel tracking-[0.15em] uppercase mt-1 font-bold whitespace-nowrap">
+                     Ticaret Limited Şirketi
+                 </span>
+             </div>
+
                     </Link>
 
                     {/* Desktop Navigation */}

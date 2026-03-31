@@ -3,11 +3,53 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const images = [
-    { id: 1, url: "https://images.pexels.com/photos/323705/pexels-photo-323705.jpeg", title: "Lüks Konut Projeleri", subtitle: "Modern Yaşam" },
-    { id: 3, url: "https://images.pexels.com/photos/209224/pexels-photo-209224.jpeg", title: "Mimari Tasarım", subtitle: "Estetik Vizyon" },
-    { id: 4, url: "https://images.pexels.com/photos/2219024/pexels-photo-2219024.jpeg", title: "Kentsel Dönüşüm", subtitle: "Güvenli Gelecek" },
-    { id: 5, url: "https://images.pexels.com/photos/1106476/pexels-photo-1106476.jpeg", title: "İş Merkezleri", subtitle: "Ticari Prestij" },
-    { id: 6, url: "https://images.pexels.com/photos/3183188/pexels-photo-3183188.jpeg", title: "Sürdürülebilir Mimari", subtitle: "Doğa Dostu" }
+  {
+    id: 1,
+    url: "/image1.jpg",
+    title: "Lüks Konut Projeleri",
+    subtitle: "Modern Yaşam"
+  },
+  {
+    id: 2,
+    url: "/image2.jpg",
+    title: "Mimari Tasarım",
+    subtitle: "Estetik Vizyon"
+  },
+  {
+    id: 3,
+    url: "/image3.jpg",
+    title: "Kentsel Dönüşüm",
+    subtitle: "Güvenli Gelecek"
+  },
+  {
+    id: 4,
+    url: "/image4.jpg",
+    title: "İş Merkezleri",
+    subtitle: "Ticari Prestij"
+  },
+  {
+    id: 5,
+    url: "/image5.jpg",
+    title: "Endüstriyel Yapılar",
+    subtitle: "Fonksiyonel Çözümler"
+  },
+  {
+    id: 6,
+    url: "/image6.jpg",
+    title: "Sürdürülebilir Mimari",
+    subtitle: "Doğa Dostu"
+  } ,
+
+
+   {
+    id: 7,
+    url: "/image7.jpg",
+    title: "Sağlam İşçilik",
+    subtitle: "Profesyonel Çözümler"
+  }
+
+
+
 ];
 
 const HeroSlideshow = () => {
